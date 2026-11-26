@@ -11,7 +11,8 @@ This file is based on the Semver-Model ('Added', 'Changed', 'Removed')
 ### Added
 
 - Identify the Windows Steam installation and record the empty local Satisfactory mod inventory.
-- Document a separate Satisfactory Mod Manager profile for testing and sharing building mods in English and German.
+- Add a pinned Windows building mod pack for CL520140 with Infinite Nudge, Infinite Zoop, Construction Preferences and Satisfactory Mod Loader.
+- Add a checksum-verified staging script and bilingual installation instructions for `gco-install`.
 
 ## [2.0.0] - 2026-11-12
 

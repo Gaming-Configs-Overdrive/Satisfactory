@@ -5,6 +5,7 @@ schema: 1
 id: satisfactory
 name: Satisfactory
 online: true
+gameVersion: 'Steam Windows 1.2.6 (CL520140)'
 stores:
   steam:
     appid: 526870
@@ -17,4 +18,47 @@ files: []
 mods:
   layout:
     - FactoryGame/Mods
-  items: []
+  items:
+    - id: sml
+      name: Satisfactory Mod Loader
+      version: '3.12.1'
+      source:
+        type: url
+        url: https://api.ficsit.app/v1/version/CzPqe1eeMDoBUw/Windows/download
+      sha256: 33a11d6a70f1476ed572ad06963715ac829d166546c1ceca8080b2a7a8f113aa
+      license: GPL-3.0
+      distribute: link
+      notes: Mod loader for CL520140.
+    - id: infinite-nudge
+      name: Infinite Nudge
+      version: '3.1.0'
+      source:
+        type: url
+        url: https://api.ficsit.app/v1/version/4kT3yYGvDN2gAn/Windows/download
+      sha256: 3c73160444404c7da12bc33e4522eb7dc8c3381338763b2fb0b0fddddb57153f
+      license: GPL-3.0
+      distribute: link
+      requires: [sml]
+      notes: Fine positioning and rotation, with per-axis scaling.
+    - id: infinite-zoop
+      name: Infinite Zoop
+      version: '1.11.3'
+      source:
+        type: url
+        url: https://api.ficsit.app/v1/version/8WrhLqgijSmiyc/Windows/download
+      sha256: deccc31ba268be31fb2880344685250ab240bbbc3dd548f3c9b5aa413e7b25bd
+      license: GPL-3.0
+      distribute: link
+      requires: [sml]
+      notes: Larger build batches and two-dimensional zooping.
+    - id: construction-preferences
+      name: Construction Preferences
+      version: '2.1.1'
+      source:
+        type: url
+        url: https://api.ficsit.app/v1/version/69D6rpTPvai1nk/Windows/download
+      sha256: eef56731f36b3e4f5948d5356109d63201b1599cb7e752457194b1060ce77fd9
+      license: GPL-3.0
+      distribute: link
+      requires: [sml]
+      notes: Configurable default supports and construction settings.
