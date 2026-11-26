@@ -8,11 +8,12 @@ This file is based on the Semver-Model ('Added', 'Changed', 'Removed')
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-11-26
+
 ### Added
 
-- Identify the Windows Steam installation and record the empty local Satisfactory mod inventory.
-- Add a pinned Windows building mod pack for CL520140 with Infinite Nudge, Infinite Zoop, Construction Preferences and Satisfactory Mod Loader.
-- Add a checksum-verified staging script and bilingual installation instructions for `gco-install`.
+- Add a Windows Steam building pack for CL520140 with Infinite Nudge, Infinite Zoop, Construction Preferences and Satisfactory Mod Loader.
+- Prepare the pinned FICSIT downloads with the included SHA-256 verification script, then install or restore the files through `gco-install`.
 
 ## [2.0.0] - 2026-11-12
 
