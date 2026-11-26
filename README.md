@@ -1,77 +1,42 @@
-# Game Config Skeleton
+# Satisfactory
 
-> [Deutsche Readme Version hier](./README.de.md)
+[Deutsch](README.de.md)
 
-<!-- TEMPLATE START -->
+The [game manifest](game.yml) identifies the local Windows Steam installation
+of Satisfactory (`526870`). The installed executable reports version `1.2.6`
+(CL `520140`). The inventory on 26 November 2026 found no `FactoryGame/Mods`
+directory, Satisfactory Mod Manager profile or game log at the standard paths.
+The 14 local save headers, including the most recent saves from 10 October 2026,
+contained no mod metadata. The manifest starts with zero mods and zero config
+changes.
 
-Template repository for game configs and mod packs of the
-[Gaming-Configs-Overdrive](https://github.com/Gaming-Configs-Overdrive) org. Each
-game repo describes its config files and mods in `game.yml`; the build validates
-it and packs release ZIPs, the installer `gco-install` applies them.
+## Build a shareable mod profile
 
-## Features
+1. Open [Satisfactory Mod Manager](https://smm.ficsit.app/), select the Steam
+   installation and create a separate profile for building mods.
+2. Optionally try [Infinite Nudge by SirDigby](https://ficsit.app/mod/InfiniteNudge)
+   for finer placement. Check the author's compatibility information for your
+   game branch. The manager resolves dependencies, including Satisfactory Mod
+   Loader. Infinite Nudge still needs a local play test.
+3. Test the mod in a new world or on a copy of a save. For co-op, check
+   compatibility on the host and client.
+4. Once the profile works, export it from Satisfactory Mod Manager. Share the
+   exported file for others to import in the manager.
 
-- One manifest per game: [`game.yml`](./game.yml), validated against [`schema/game.schema.json`](./schema/game.schema.json).
-- Plain Node build (`npm run build`), no bundler.
-- Release ZIPs with checksums (`SHA256SUMS`) and a `MODS.md` mod list.
-- `fullrelease.zip` ships the installer `gco-install` (added by the release workflow).
-- Thin CI callers for the org's reusable workflows (lint, release, pages, template sync).
+See the [Satisfactory Mod Manager guide](https://docs.ficsit.app/satisfactory-modding/latest/ForUsers/SatisfactoryModManager.html)
+for profile management and sharing.
 
-## Getting Started
+## Build the mod list
 
-1. Create a repo with "Use this template" and clone it.
-2. Replace this `README.md` with `README.template.md` and customize it (also `README.de.md`).
-3. Install dependencies (Node 24, see `.nvmrc`):
-   ```bash
-   npm install
-   ```
-4. Edit `game.yml` (see [docs/GAME_MANIFEST.md](./docs/GAME_MANIFEST.md)).
-5. Add config files in `configs/` and bundled mods in `mods/<mod-id>/` (paths relative to the game root).
-6. Write documentation in `docs/`.
-7. Validate and build:
-   ```bash
-   npm run validate
-   npm run build
-   ```
-8. Add a `## [x.y.z]` section to `CHANGELOG.md`; a push to `main` releases it.
+Run these commands with Node.js 24.
 
-## Build Output (`dist/`)
+```sh
+npm ci
+npm run validate
+npm test
+npm run build
+```
 
-| File              | Content                                                                 |
-| ----------------- | ----------------------------------------------------------------------- |
-| `config.zip`      | Contents of `configs/` for manual installation.                         |
-| `modpack.zip`     | All bundled mods merged, relative to the game root.                     |
-| `fullrelease.zip` | `game.yml`, `configs/`, `mods/`, `docs/` (+ installer in releases).     |
-| `MODS.md`         | All mods with version, source, license; `link` mods must be downloaded. |
-| `SHA256SUMS`      | Checksums in `sha256sum` format.                                        |
-
-## Installing a Release
-
-1. Download and extract `fullrelease.zip` from the releases.
-2. Run `install.bat` (Windows) or `install.sh` (Linux), or call the installer directly:
-   ```bash
-   gco-install install --variant <variant> --dry-run
-   gco-install install --variant <variant>
-   ```
-3. Undo with `gco-install restore`.
-
-## Folder Structure
-
-- `configs/`: Game config files referenced by `game.yml`.
-- `mods/`: Bundled mods, `mods/<mod-id>/<path relative to game root>`.
-- `docs/`: Documentation; [ARCHITECTURE.md](./docs/ARCHITECTURE.md) is the shared contract, [GAME_MANIFEST.md](./docs/GAME_MANIFEST.md) the manifest reference.
-- `schema/`: JSON schema for `game.yml`.
-- `scripts/`: Build and validation scripts.
-- `test/`: Tests (`npm test`).
-
-## Additional Notes
-
-- You can provide README files in multiple languages by following the format `README.[tld].md`, where `[tld]` is the language code (e.g., `README.de.md` for German).
-- Please ensure that all language-specific READMEs are linked in the main `README.md` file.
-- `npm run format` formats all files with Prettier.
-
-<!-- TEMPLATE END -->
-
-## License
-
-MIT
+The build writes the inventory to `dist/MODS.md` and includes the manifest in
+`dist/fullrelease.zip`. Satisfactory Mod Manager handles mod downloads and
+installation.

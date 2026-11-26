@@ -8,6 +8,11 @@ This file is based on the Semver-Model ('Added', 'Changed', 'Removed')
 
 ## [Unreleased]
 
+### Added
+
+- Identify the Windows Steam installation and record the empty local Satisfactory mod inventory.
+- Document a separate Satisfactory Mod Manager profile for testing and sharing building mods in English and German.
+
 ## [2.0.0] - 2026-11-12
 
 ### Changed

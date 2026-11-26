@@ -1,7 +1,20 @@
 # Game manifest, see docs/GAME_MANIFEST.md and schema/game.schema.json.
 # yaml-language-server: $schema=./schema/game.schema.json
+---
 schema: 1
-id: example-game
-name: Example Game
-online: false
+id: satisfactory
+name: Satisfactory
+online: true
+stores:
+  steam:
+    appid: 526870
+detect:
+  exe: FactoryGameSteam.exe
+processes:
+  - FactoryGameSteam
+  - FactoryGameSteam-Win64-Shipping
 files: []
+mods:
+  layout:
+    - FactoryGame/Mods
+  items: []
